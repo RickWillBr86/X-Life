@@ -1,0 +1,7 @@
+X-Life Morador – aplicativo de pré-cadastro (PWA)
+
+1) Publique esta pasta inteira em uma hospedagem https (GitHub Pages, Netlify, site do condomínio...).
+2) No X-Life (Master): Configurações > "Endereço do aplicativo do morador" > informe o endereço publicado.
+3) O morador abre o endereço no celular e usa "Adicionar à tela inicial" (Android: Chrome > Instalar app; iPhone: Safari > Compartilhar > Adicionar à Tela de Início).
+4) Na 1a abertura o morador digita o código individual (X-Life > Moradores > "Código do app", visível só para Administrador/Master).
+O aplicativo não envia dados a nenhum servidor: o QRCode é gerado e cifrado no próprio celular.

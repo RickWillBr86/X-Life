@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2540"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="X-Life"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>X-Life Morador</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0f2540;color:#0f172a;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:520px;margin:0 auto;padding:16px}.top{display:flex;align-items:center;gap:10px;color:#fff;margin:6px 0 14px}.top img{width:40px;height:40px;border-radius:10px;background:#fff}.top b{font-size:22px;letter-spacing:1px}.top small{display:block;color:#9fb6d3;font-size:12px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px}h2{margin:0 0 6px;font-size:19px;color:#0f2540}p{line-height:1.45;color:#475569;margin:6px 0}
+label{display:block;font-weight:600;font-size:14px;margin:13px 0 4px}input,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font-size:16px;background:#fff}input:focus,select:focus{outline:2px solid #0e9aa7;border-color:#0e9aa7}.up{text-transform:uppercase}
+.row{display:flex;gap:10px}.row>*{flex:1}.seg{display:flex;gap:8px}.seg label{flex:1;margin:0;border:2px solid #cbd5e1;border-radius:12px;padding:11px;text-align:center;font-weight:700;cursor:pointer}.seg input{display:none}.seg label:has(input:checked){border-color:#0e9aa7;background:#ecfeff;color:#0f2540}
+button{width:100%;margin-top:16px;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:700;color:#fff;background:#0e9aa7}button:disabled{background:#94a3b8}button.sec{background:#0f2540;margin-top:10px}button.lnk{background:none;color:#475569;font-size:14px;text-decoration:underline;margin-top:6px;padding:6px}
+.hide{display:none}.err{background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px;margin:10px 0;font-weight:600}.ok{background:#dcfce7;color:#166534;border-radius:10px;padding:10px;margin:10px 0;font-weight:600}.hint{font-size:12px;color:#64748b;margin-top:3px}.bad{color:#b91c1c}
+#qr{display:flex;justify-content:center;background:#fff;padding:18px;border:1px solid #e2e8f0;border-radius:12px;margin:12px 0}#qr img,#qr canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.codein{display:flex;gap:6px}.codein input{text-align:center;font-family:Consolas,monospace;font-size:20px;letter-spacing:2px;padding:12px 4px}
+.hi{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding:9px 0;font-size:14px;gap:8px}.hi button{width:auto;margin:0;padding:7px 12px;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="top"><img src="icon-192.png" alt=""><div><b>X-LIFE</b><small>Morador · pré-cadastro de visitantes</small></div></div>
+<div id="warn" class="err hide"></div>
+
+<div id="sAct" class="card hide"><h2>Ativar aplicativo</h2>
+<p>Digite o <b>código do morador</b> fornecido pela administração do condomínio (Administrador ou Master). O código fica guardado só neste celular.</p>
+<label for="c0">Código</label><div class="codein"><input id="c0" maxlength="4" autocapitalize="characters" autocomplete="off"><input id="c1" maxlength="4" autocapitalize="characters" autocomplete="off"><input id="c2" maxlength="4" autocapitalize="characters" autocomplete="off"><input id="c3" maxlength="4" autocapitalize="characters" autocomplete="off"></div>
+<div id="ce" class="err hide">Código inválido. Confira os caracteres (letras e números).</div>
+<button id="act">Ativar</button></div>
+
+<div id="sMain" class="card hide"><h2>Novo pré-cadastro</h2><p>Preencha os dados de quem vai entrar e gere o QRCode para compartilhar. Ele será lido na portaria.</p>
+<label>Quem vai entrar?</label><div class="seg"><label><input type="radio" name="tp" value="Visitante" checked>Visitante</label><label><input type="radio" name="tp" value="Prestador">Prestador</label></div>
+<label for="nome">Nome completo *</label><input id="nome" class="up" autocomplete="off">
+<label for="cpf">CPF (opcional)</label><input id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><div class="hint">Pode deixar em branco, mas será exigido na portaria para concluir o cadastro.</div><div id="cpfh" class="hint bad hide">CPF inválido.</div>
+<label for="tel">Telefone (opcional)</label><input id="tel" inputmode="tel">
+<label for="ent">Tipo de entrada</label><select id="ent"><option>Pedestre</option><option>Com veículo</option><option>Bicicleta</option><option>Patinete elétrico</option></select>
+<div id="vp" class="hide"><label for="placa">Placa do veículo (opcional)</label><input id="placa" class="up" maxlength="7" placeholder="ABC1D23"></div>
+<div id="pv" class="hide"><label for="emp">Empresa (opcional)</label><input id="emp" class="up"><label for="serv">Tipo de serviço</label><select id="serv"><option value="">Não informar</option><option>Delivery</option><option>Farmácia</option><option>Aplicativo - UBER/99/Taxi</option><option>Outros</option></select></div>
+<div class="row"><div><label for="dia">Data *</label><input id="dia" type="date"></div><div><label for="per">Período *</label><select id="per"><option>Entrada única</option><option>1 hora</option><option>3 horas</option><option>6 horas</option><option>Dia todo</option><option>Personalizado</option></select></div></div>
+<div id="pp" class="hide"><div class="row"><div><label for="di">Início</label><input id="di" type="datetime-local"></div><div><label for="df">Término</label><input id="df" type="datetime-local"></div></div></div>
+<button id="gq" disabled>Gerar QRCode</button><div class="hint">O botão é liberado quando o nome completo, a data e o período estiverem preenchidos.</div></div>
+
+<div id="sRes" class="card hide"><h2>QRCode gerado</h2><div class="ok" id="rt"></div><div id="qr"></div>
+<p>Compartilhe com o visitante/prestador. Ele deve apresentar este QRCode na portaria. As informações dentro do código são criptografadas.</p>
+<button id="sh">Compartilhar</button><button id="dl" class="sec">Salvar imagem</button><button id="nw" class="lnk">Novo pré-cadastro</button></div>
+
+<div id="sHist" class="card hide"><h2>Últimos QRCodes</h2><div id="hl"></div></div>
+<div class="hint" style="text-align:center;color:#9fb6d3" id="ft"></div><button id="tc" class="lnk hide" style="color:#9fb6d3">Trocar código do morador</button>
+</div><script src="qrcode.min.js"></script><script src="app.js"></script></body></html>
